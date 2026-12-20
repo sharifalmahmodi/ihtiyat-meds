@@ -1,0 +1,7 @@
+services:
+  ihtiyat:
+    build: .
+    ports: ["8765:8765"]
+    volumes: ["ihtiyat-data:/data"]
+    environment: ["IHTIYAT_TOKEN=${IHTIYAT_TOKEN:-}"]
+volumes: { ihtiyat-data: {} }
