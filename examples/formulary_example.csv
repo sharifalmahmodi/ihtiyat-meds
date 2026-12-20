@@ -1,0 +1,17 @@
+name,demand_per_day,unit_cost,shelf_life_days,current_stock_days,fragility,supplier,criticality
+Heparin Sodium Injection,18,4.20,540,14,0.42,Supplier A,3.0
+Carboplatin Injection,6,38.00,365,21,0.38,Supplier B,3.0
+Lidocaine Hydrochloride Injection,40,1.10,720,30,0.30,Supplier A,2.0
+Dexmedetomidine Hydrochloride,8,9.50,365,14,0.34,Supplier C,2.0
+Clindamycin Phosphate Injection,22,2.60,540,21,0.28,Supplier A,1.5
+Valproate Sodium Injection,10,3.40,365,14,0.26,Supplier D,2.0
+Ketorolac Tromethamine Injection,15,1.80,540,21,0.24,Supplier C,1.0
+Desmopressin Acetate,4,12.00,365,30,0.22,Supplier D,2.0
+Insulin Glargine,55,2.90,365,21,0.30,Supplier E,3.0
+Metformin Hydrochloride Tablet,120,0.08,720,30,0.08,Supplier F,1.5
+Amlodipine Besylate Tablet,90,0.06,720,30,0.07,Supplier F,1.5
+Losartan Potassium Tablet,70,0.12,720,21,0.10,Supplier G,1.5
+Levothyroxine Sodium Tablet,45,0.15,540,30,0.14,Supplier G,2.0
+Salbutamol Inhaler,35,1.40,540,21,0.18,Supplier H,2.0
+Paracetamol Tablet,200,0.03,720,30,0.05,Supplier F,1.0
+Amoxicillin Capsule,80,0.20,540,21,0.16,Supplier H,1.5
