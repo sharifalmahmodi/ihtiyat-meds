@@ -59,21 +59,23 @@ def generate_scenarios(items, horizon_days=180, n_scenarios=400, seed=11,
     suppliers = sorted({it.supplier for it in items if it.supplier})
     scenarios = []
     for _ in range(n_scenarios):
-        supplier_hit = {}
-        for sup in suppliers:
-            # Supplier shock probability: mean fragility of its lines,
-            # scaled by the correlation share.
-            probs = [it.fragility for it in items if it.supplier == sup]
-            q = correlation * (sum(probs) / len(probs)) if probs else 0.0
-            supplier_hit[sup] = rng.random() < min(0.95, q)
+        # Nested supplier severity: one shared uniform per supplier;
+        # line i is supplier-hit iff U_sup < correlation * p_i. The
+        # supplier channel then has probability exactly correlation*p_i
+        # for every line (a single all-lines shock at the supplier mean
+        # over-hit low-fragility lines and under-hit the most fragile
+        # one; see docs/scenario-calibration.json), while the shared U
+        # keeps same-supplier hits positively correlated: a severe shock
+        # (small U) takes out the fragile lines first, then the rest.
+        supplier_u = {sup: rng.random() for sup in suppliers}
         scenario = {}
         for i, it in enumerate(items):
             p = it.fragility
             hit = False
-            if it.supplier and supplier_hit.get(it.supplier):
+            if it.supplier and supplier_u[it.supplier] < correlation * p:
                 hit = True
             else:
-                # Idiosyncratic remainder so the marginal stays ~p.
+                # Idiosyncratic remainder: marginal is exactly p.
                 q_sup = correlation * p if it.supplier else 0.0
                 p_idio = max(0.0, (p - q_sup) / max(1e-9, 1.0 - q_sup))
                 hit = rng.random() < p_idio
