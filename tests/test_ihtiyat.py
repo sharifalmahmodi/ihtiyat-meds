@@ -193,3 +193,27 @@ def test_example_formulary_loads():
     loaded = load_formulary_csv(path)
     assert len(loaded) >= 10
     assert all(it.supplier for it in loaded)
+
+
+def test_scenario_marginal_equals_fragility_heterogeneous_supplier():
+    # Regression (0.2.0): one all-lines supplier shock at the supplier
+    # mean over-hit low-fragility lines (p=0.05 marginal was 0.182) and
+    # under-hit fragile ones. Nested severity keeps marginal == p.
+    its = [FormularyItem(name=f"s{i}", demand_per_day=1, unit_cost=1,
+                         shelf_life_days=365, current_stock_days=0,
+                         fragility=p, supplier="X", criticality=1)
+           for i, p in enumerate([0.05, 0.5, 0.05, 0.5])]
+    scenarios = generate_scenarios(its, n_scenarios=60000, seed=7)
+    for i, it in enumerate(its):
+        rate = sum(1 for s in scenarios if i in s) / len(scenarios)
+        assert abs(rate - it.fragility) < 0.01, (it.name, rate)
+
+
+def test_scenario_same_supplier_hits_stay_correlated():
+    its = [FormularyItem(name=f"s{i}", demand_per_day=1, unit_cost=1,
+                         shelf_life_days=365, current_stock_days=0,
+                         fragility=0.3, supplier="X", criticality=1)
+           for i in range(2)]
+    scenarios = generate_scenarios(its, n_scenarios=60000, seed=7)
+    joint = sum(1 for s in scenarios if 0 in s and 1 in s) / len(scenarios)
+    assert joint > 0.3 * 0.3 * 1.5  # well above independent product
