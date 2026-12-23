@@ -11,8 +11,8 @@ logistic model reaches **0.794** cross-validated. Ihtiyat then spends
 a finite buffer budget with **IHTIYAT**, an original optimiser by
 Sharif Ahmed Mohammed Musaed AL-MAHMODI that allocates buffer days
 across a formulary under supplier-correlated interruptions, expiry
-waste and clinical criticality: **14,977 interrupted patient-days vs
-21,893 for uniform cover at the same budget (-31.6%)**, judged on
+waste and clinical criticality: **14,895 interrupted patient-days vs
+21,388 for uniform cover at the same budget (-30.4%)**, judged on
 fresh scenarios never used for planning. It is a self-hosted,
 offline-capable planning platform with an Arabic console and wall
 sheet. It never prescribes or substitutes medicine.
@@ -30,12 +30,13 @@ sheet. It never prescribes or substitutes medicine.
 | Sole-source rule | AUC 0.396 |
 | Adapted fragility index (HHI + sterile complexity) | **AUC 0.771** |
 | Logistic fragility model, 5-fold CV | **AUC 0.794** current listing, 0.797 unavailable/limited |
-| IHTIYAT vs uniform days-of-cover, same budget | **14,977 vs 21,893** interrupted patient-days (-31.6%) |
-| vs risk-per-cost ranking (strongest baseline) | 14,977 vs 16,625 (-9.9%) |
-| vs fragility-rank / ABC spend-rank | 14,977 vs 27,410 / 33,088 |
-| No buffer at all | 37,000 interrupted patient-days |
-| Ablation: remove fragility signal | +1,066 interrupted patient-days (signal carries the win) |
-| Ablation: remove correlation / expiry / swap | +86 / +0.5 / +0.3 — printed, near-neutral here |
+| IHTIYAT vs uniform days-of-cover, same budget | **14,895 vs 21,388** interrupted patient-days (-30.4%) |
+| vs risk-per-cost ranking (strongest baseline) | 14,895 vs 16,492 (-9.7%) |
+| vs fragility-rank / ABC spend-rank | 14,895 vs 26,625 / 32,450 |
+| No buffer at all | 36,300 interrupted patient-days |
+| Ablation: remove fragility signal | +1,232 interrupted patient-days (signal carries the win) |
+| Ablation: remove correlation / expiry / swap | +19 / 0 / +1 — printed, near-neutral here |
+| Scenario calibration (0.2.0) | marginal interruption probability = fragility p exactly (nested supplier severity); 0.1.0 mean deviation 0.0132, max 0.0403 on the example formulary — `docs/scenario-calibration.json` |
 
 The optimiser is judged in simulation on an 80-line formulary built
 from real scored substances (demand/cost modelled, seeded, disclosed
@@ -45,6 +46,8 @@ shortage forecast.
 
 ![Structural fragility AUCs](docs/screenshots/02-fragility-auc.png)
 ![Arabic buffer sheet from a real plan run](docs/screenshots/03-arabic-buffer-sheet.png)
+![Scenario calibration audit output](docs/screenshots/04-scenario-calibration.png)
+*PIL rendering of the real `scripts/calibration_benchmark.py` output.*
 
 ## Why this exists
 

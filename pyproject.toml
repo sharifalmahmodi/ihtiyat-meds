@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ihtiyat-meds"
-version = "0.1.0"
+version = "0.2.0"
 description = "Medicine-continuity platform: IHTIYAT buffer-stock portfolio optimiser under supplier-correlated shortages, structural fragility scoring, Arabic console"
 readme = "README.md"
 requires-python = ">=3.10"
