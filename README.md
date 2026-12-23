@@ -124,5 +124,5 @@ No customers, users or revenue are claimed.
 
 Development was AI-assisted; design, algorithm and claims are the
 maintainer's, and every number above reproduces from
-`scripts/evaluate.py` or a test. 16 tests, CI on Python 3.10-3.12.
+`scripts/evaluate.py` or a test. 18 tests, CI on Python 3.10-3.12.
 MIT licence. Cite via CITATION.cff.
