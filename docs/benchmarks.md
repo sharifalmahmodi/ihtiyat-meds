@@ -33,7 +33,7 @@ plan ~1.1s, API plan ~12/s local).
 - Planning uses 400 scenarios (seed 11); judging uses 2,000 fresh
   scenarios (seed 99) so no method wins by overfitting its own draws.
 - Budgets equal 10/20/40 uniform days of cover; IHTIYAT wins at all
-  three (interrupted patient-days 21,271 / 14,977 / 7,737 vs uniform
-  28,720 / 21,893 / 12,008).
+  three (interrupted patient-days 21,212 / 14,895 / 7,685 vs uniform
+  28,120 / 21,388 / 11,710).
 - What this does not show: real facility outcomes. No pilot has run;
   the simulation is the evidence until one does, and the README says so.

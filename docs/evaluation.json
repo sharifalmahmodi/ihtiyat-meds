@@ -207,7 +207,7 @@
     "items": 80,
     "construction": "40 highest-fragility + 40 sampled substances; real names/fragility/supplier(top labeler); demand/cost/shelf-life/criticality modelled, seed 5; fragility planning p = clip(8 x snapshot probability, 0.02, 0.65)",
     "median_fragility": 0.567,
-    "no_buffer_interrupted_patient_days": 37000.4,
+    "no_buffer_interrupted_patient_days": 36300.4,
     "budgets": {
       "10d_uniform_equivalent": 100385,
       "20d_uniform_equivalent": 200769,
@@ -217,165 +217,165 @@
       "10d_uniform_equivalent": [
         {
           "method": "ihtiyat",
-          "spend": 100384.57,
-          "covered_patient_days": 409253.3,
-          "interrupted_patient_days": 21270.7,
-          "worst_decile_interrupted": 31428.4,
-          "lines_buffered": 51
+          "spend": 100384.89,
+          "covered_patient_days": 409311.8,
+          "interrupted_patient_days": 21212.2,
+          "worst_decile_interrupted": 30631.9,
+          "lines_buffered": 52
         },
         {
           "method": "uniform-days",
           "spend": 100385,
-          "covered_patient_days": 401803.9,
-          "interrupted_patient_days": 28720.1,
-          "worst_decile_interrupted": 42044.9,
+          "covered_patient_days": 402404.2,
+          "interrupted_patient_days": 28119.8,
+          "worst_decile_interrupted": 40039.9,
           "lines_buffered": 80
         },
         {
           "method": "fragility-rank",
           "spend": 100385.0,
-          "covered_patient_days": 398236.1,
-          "interrupted_patient_days": 32287.9,
-          "worst_decile_interrupted": 46918.2,
+          "covered_patient_days": 398903.4,
+          "interrupted_patient_days": 31620.6,
+          "worst_decile_interrupted": 44441.2,
           "lines_buffered": 9
         },
         {
           "method": "spend-rank (ABC)",
           "spend": 100385.0,
-          "covered_patient_days": 394928.6,
-          "interrupted_patient_days": 35595.4,
-          "worst_decile_interrupted": 50998.5,
+          "covered_patient_days": 395596.4,
+          "interrupted_patient_days": 34927.6,
+          "worst_decile_interrupted": 48829.5,
           "lines_buffered": 2
         },
         {
           "method": "risk-per-cost-rank",
           "spend": 100385.0,
-          "covered_patient_days": 407824.7,
-          "interrupted_patient_days": 22699.3,
-          "worst_decile_interrupted": 32827.2,
+          "covered_patient_days": 407992.5,
+          "interrupted_patient_days": 22531.5,
+          "worst_decile_interrupted": 32617.9,
           "lines_buffered": 30
         }
       ],
       "20d_uniform_equivalent": [
         {
           "method": "ihtiyat",
-          "spend": 200768.76,
-          "covered_patient_days": 415547.5,
-          "interrupted_patient_days": 14976.5,
-          "worst_decile_interrupted": 22790.6,
+          "spend": 200768.34,
+          "covered_patient_days": 415628.7,
+          "interrupted_patient_days": 14895.3,
+          "worst_decile_interrupted": 22768.4,
           "lines_buffered": 64
         },
         {
           "method": "uniform-days",
           "spend": 200769,
-          "covered_patient_days": 408630.9,
-          "interrupted_patient_days": 21893.1,
-          "worst_decile_interrupted": 33531.5,
+          "covered_patient_days": 409136.3,
+          "interrupted_patient_days": 21387.7,
+          "worst_decile_interrupted": 31689.6,
           "lines_buffered": 80
         },
         {
           "method": "fragility-rank",
           "spend": 200769.0,
-          "covered_patient_days": 403113.9,
-          "interrupted_patient_days": 27410.1,
-          "worst_decile_interrupted": 41151.3,
+          "covered_patient_days": 403898.8,
+          "interrupted_patient_days": 26625.2,
+          "worst_decile_interrupted": 38641.8,
           "lines_buffered": 17
         },
         {
           "method": "spend-rank (ABC)",
           "spend": 200769.0,
-          "covered_patient_days": 397436.4,
-          "interrupted_patient_days": 33087.6,
-          "worst_decile_interrupted": 47950.2,
+          "covered_patient_days": 398074.4,
+          "interrupted_patient_days": 32449.6,
+          "worst_decile_interrupted": 45737.7,
           "lines_buffered": 5
         },
         {
           "method": "risk-per-cost-rank",
           "spend": 200769.0,
-          "covered_patient_days": 413898.7,
-          "interrupted_patient_days": 16625.3,
-          "worst_decile_interrupted": 24831.3,
+          "covered_patient_days": 414031.6,
+          "interrupted_patient_days": 16492.4,
+          "worst_decile_interrupted": 24328.9,
           "lines_buffered": 42
         }
       ],
       "40d_uniform_equivalent": [
         {
           "method": "ihtiyat",
-          "spend": 401537.62,
-          "covered_patient_days": 422787.5,
-          "interrupted_patient_days": 7736.5,
-          "worst_decile_interrupted": 13254.3,
-          "lines_buffered": 78
+          "spend": 401537.9,
+          "covered_patient_days": 422838.8,
+          "interrupted_patient_days": 7685.2,
+          "worst_decile_interrupted": 13049.9,
+          "lines_buffered": 76
         },
         {
           "method": "uniform-days",
           "spend": 401538,
-          "covered_patient_days": 418516.5,
-          "interrupted_patient_days": 12007.5,
-          "worst_decile_interrupted": 20384.5,
+          "covered_patient_days": 418813.7,
+          "interrupted_patient_days": 11710.3,
+          "worst_decile_interrupted": 19277.8,
           "lines_buffered": 80
         },
         {
           "method": "fragility-rank",
           "spend": 401538.0,
-          "covered_patient_days": 410123.2,
-          "interrupted_patient_days": 20400.8,
-          "worst_decile_interrupted": 31664.2,
+          "covered_patient_days": 411047.8,
+          "interrupted_patient_days": 19476.2,
+          "worst_decile_interrupted": 29667.1,
           "lines_buffered": 26
         },
         {
           "method": "spend-rank (ABC)",
           "spend": 401538.0,
-          "covered_patient_days": 407229.9,
-          "interrupted_patient_days": 23294.1,
-          "worst_decile_interrupted": 34378.2,
+          "covered_patient_days": 408014.6,
+          "interrupted_patient_days": 22509.4,
+          "worst_decile_interrupted": 32709.9,
           "lines_buffered": 13
         },
         {
           "method": "risk-per-cost-rank",
           "spend": 401538.0,
-          "covered_patient_days": 421152.2,
-          "interrupted_patient_days": 9371.8,
-          "worst_decile_interrupted": 15161.1,
+          "covered_patient_days": 421376.4,
+          "interrupted_patient_days": 9147.6,
+          "worst_decile_interrupted": 14966.9,
           "lines_buffered": 65
         }
       ]
     },
     "ablations_at_mid_budget": {
       "full_ihtiyat": {
-        "interrupted_patient_days": 14976.5,
-        "worst_decile_interrupted": 22790.6,
-        "spend": 200768.76
+        "interrupted_patient_days": 14895.3,
+        "worst_decile_interrupted": 22768.4,
+        "spend": 200768.34
       },
       "no_correlation": {
-        "interrupted_patient_days": 15062.5,
-        "worst_decile_interrupted": 23054.5,
+        "interrupted_patient_days": 14914.2,
+        "worst_decile_interrupted": 22648.4,
         "spend": 200768.98
       },
       "no_expiry_waste": {
-        "interrupted_patient_days": 14977.0,
-        "worst_decile_interrupted": 22790.6,
-        "spend": 200768.62
+        "interrupted_patient_days": 14895.3,
+        "worst_decile_interrupted": 22768.4,
+        "spend": 200768.34
       },
       "no_fragility_signal": {
-        "interrupted_patient_days": 16042.1,
-        "worst_decile_interrupted": 24260.7,
+        "interrupted_patient_days": 16126.8,
+        "worst_decile_interrupted": 24229.5,
         "spend": 200768.64
       },
       "no_swap": {
-        "interrupted_patient_days": 14976.8,
-        "worst_decile_interrupted": 22790.6,
-        "spend": 200767.75
+        "interrupted_patient_days": 14896.4,
+        "worst_decile_interrupted": 22768.4,
+        "spend": 200767.48
       }
     },
     "sensitivity_interrupted_patient_days": {
       "correlation_0.0": 14654.0,
-      "correlation_0.3": 14723.4,
-      "correlation_0.6": 14976.5,
-      "correlation_0.9": 14418.6,
-      "median_outage_30d": 8104.8,
-      "median_outage_45d": 14976.5,
-      "median_outage_75d": 27145.2
+      "correlation_0.3": 14934.0,
+      "correlation_0.6": 14895.3,
+      "correlation_0.9": 14706.1,
+      "median_outage_30d": 8082.7,
+      "median_outage_45d": 14895.3,
+      "median_outage_75d": 26954.8
     }
   }
 }

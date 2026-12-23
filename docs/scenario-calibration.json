@@ -1,0 +1,37 @@
+{
+  "question": "does marginal interruption probability equal fragility p?",
+  "old_construction": "one supplier shock at correlation*mean(p), all lines hit",
+  "new_construction": "nested supplier severity: shared U_sup, line hit iff U_sup < correlation*p_i",
+  "example_formulary": {
+    "label": "examples/formulary_example.csv",
+    "lines": 16,
+    "correlation": 0.6,
+    "old_mean_abs_deviation": 0.0132,
+    "old_max_abs_deviation": 0.0403,
+    "new_empirical_mean_abs_deviation": 0.0008,
+    "new_empirical_max_abs_deviation": 0.0025,
+    "empirical_scenarios": 200000,
+    "same_supplier_median_joint_hit_lift_vs_independent": 3.046,
+    "worst_old_line": {
+      "name": "Heparin Sodium Injection",
+      "fragility": 0.42,
+      "old_marginal": 0.3797
+    }
+  },
+  "heterogeneous_stress_disclosed_synthetic": {
+    "label": "one supplier, p in {0.05, 0.5}",
+    "lines": 4,
+    "correlation": 0.6,
+    "old_mean_abs_deviation": 0.1143,
+    "old_max_abs_deviation": 0.1322,
+    "new_empirical_mean_abs_deviation": 0.0011,
+    "new_empirical_max_abs_deviation": 0.0021,
+    "empirical_scenarios": 200000,
+    "same_supplier_median_joint_hit_lift_vs_independent": 1.585,
+    "worst_old_line": {
+      "name": "stress-0",
+      "fragility": 0.05,
+      "old_marginal": 0.1822
+    }
+  }
+}

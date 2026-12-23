@@ -5,7 +5,7 @@
 | Herfindahl-Hirschman Index (HHI) | Ready-made (antitrust economics) | Used as-is over labeler product shares per substance | AUC 0.338 for current shortage listing — anti-predictive, shipped as a documented baseline, never as advice |
 | Adapted fragility index | Ready-made HHI, adapted | Concentration conditioned on sterile/injectable form, prescription share and market scale; effective-supplier discount instead of raw concentration | AUC 0.338 -> 0.771 on identical 3,346 substances and labels |
 | Logistic fragility model | Ready-made method, implemented from scratch | Pure-Python gradient descent, standardised structural features, L2; retrainable offline on any regulator list | 5-fold CV AUC 0.794 (current listing), 0.797 (unavailable/limited); quintile calibration in evaluation.json |
-| **IHTIYAT** | **From scratch, by Sharif Ahmed Mohammed Musaed AL-MAHMODI** | See below | Interrupted patient-days 14,977 vs 21,893 uniform-days, 16,625 risk-per-cost rank, same budget, fresh scenarios |
+| **IHTIYAT** | **From scratch, by Sharif Ahmed Mohammed Musaed AL-MAHMODI** | See below | Interrupted patient-days 14,895 vs 21,388 uniform-days, 16,492 risk-per-cost rank, same budget, fresh scenarios |
 
 ## Why plain concentration misleads for medicines
 
@@ -50,13 +50,13 @@ accuracy dial and is reported with every plan.
 Evidence (docs/evaluation.json, reproduce with scripts/evaluate.py):
 at a budget equal to 20 uniform days of cover on an 80-line formulary
 built from real scored substances, judged on 2,000 fresh scenarios
-never used for planning: IHTIYAT 14,977 interrupted patient-days vs
-uniform 21,893 (-31.6%), risk-per-cost rank 16,625 (-9.9%),
-fragility-rank 27,410, ABC spend-rank 33,088, no buffer 37,000.
+never used for planning: IHTIYAT 14,895 interrupted patient-days vs
+uniform 21,388 (-30.4%), risk-per-cost rank 16,492 (-9.7%),
+fragility-rank 26,625, ABC spend-rank 32,450, no buffer 36,300.
 Ablations at the same budget: removing the fragility signal costs
-+1,066 interrupted patient-days (the signal carries the win);
-removing correlation modelling +86; expiry-waste and swap terms are
-near-neutral on this formulary (+0.5 and +0.3) and are printed as
++1,232 interrupted patient-days (the signal carries the win);
+removing correlation modelling +19; expiry-waste and swap terms are
+near-neutral on this formulary (0 and +1) and are printed as
 such — they bind on short-shelf-life formularies, not this one.
 
 Failure modes: fragility mis-scaling (sweep the scale; the plan is
