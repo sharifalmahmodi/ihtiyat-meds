@@ -36,6 +36,7 @@ sheet. It never prescribes or substitutes medicine.
 | No buffer at all | 36,300 interrupted patient-days |
 | Ablation: remove fragility signal | +1,232 interrupted patient-days (signal carries the win) |
 | Ablation: remove correlation / expiry / swap | +19 / 0 / +1 — printed, near-neutral here |
+| Line identity (0.3.0) | duplicate-name lines (strengths/forms) are distinct stock lines; 0.2.0 collapsed them, understating spend 1.80x on the audit formulary — `docs/line-identity.json` |
 | Scenario calibration (0.2.0) | marginal interruption probability = fragility p exactly (nested supplier severity); 0.1.0 mean deviation 0.0132, max 0.0403 on the example formulary — `docs/scenario-calibration.json` |
 
 The optimiser is judged in simulation on an 80-line formulary built
@@ -48,6 +49,8 @@ shortage forecast.
 ![Arabic buffer sheet from a real plan run](docs/screenshots/03-arabic-buffer-sheet.png)
 ![Scenario calibration audit output](docs/screenshots/04-scenario-calibration.png)
 *PIL rendering of the real `scripts/calibration_benchmark.py` output.*
+![Line-identity audit output](docs/screenshots/05-line-identity.png)
+*PIL rendering of the real `scripts/identity_benchmark.py` output.*
 
 ## Why this exists
 

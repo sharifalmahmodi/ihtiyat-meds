@@ -1,4 +1,15 @@
 # Changelog
+## 0.3.0 — 2026-12-24
+Line-identity fix: formulary lines sharing one generic name (strengths,
+forms, suppliers) collapsed into a single buffer entry — spend was
+charged for one line while buffer days were applied to every same-name
+line (measured on a duplicate-name formulary: reported 19,999.8 vs true
+36,086.8, 1.80x; 36.8% of openFDA NDC substances have >=2 dosage
+forms). Each line now has a stable key: explicit `line_id` (CSV column
+or API field, must be unique) or the name with `[2]`, `[3]` suffixes
+for repeats; unique-name formularies are unchanged. Empty names
+refused. `scripts/identity_benchmark.py`, `docs/line-identity.json`,
+screenshot 05. Three new tests (21 total).
 ## 0.2.0 — 2026-12-23
 Scenario-calibration fix: nested supplier severity replaces the
 all-lines supplier shock, so each line's marginal interruption
