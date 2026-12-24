@@ -43,7 +43,7 @@ import math
 import random
 import statistics
 
-from .domain import BufferPlan
+from .domain import BufferPlan, line_keys
 
 
 def generate_scenarios(items, horizon_days=180, n_scenarios=400, seed=11,
@@ -90,6 +90,7 @@ def generate_scenarios(items, horizon_days=180, n_scenarios=400, seed=11,
 
 def evaluate(items, buffer_days, scenarios, horizon_days=180):
     """Expected covered / interrupted weighted patient-days."""
+    keys = line_keys(items)
     interrupted_per_scenario = []
     total_demand_days = sum(it.demand_per_day * it.criticality
                             for it in items) * horizon_days
@@ -97,7 +98,7 @@ def evaluate(items, buffer_days, scenarios, horizon_days=180):
         interrupted = 0.0
         for i, outage in scenario.items():
             it = items[i]
-            cover = it.current_stock_days + buffer_days.get(it.name, 0.0)
+            cover = it.current_stock_days + buffer_days.get(keys[i], 0.0)
             interrupted += (it.demand_per_day * it.criticality
                             * max(0.0, outage - cover))
         interrupted_per_scenario.append(interrupted)
@@ -163,31 +164,32 @@ def plan_ihtiyat(items, budget, horizon_days=180, n_scenarios=400,
         effective, horizon_days, n_scenarios, seed,
         correlation=correlation if use_correlation else 0.0)
     outages = _outages_by_item(effective, scenarios)
-    buffer = {it.name: 0.0 for it in items}
+    keys = line_keys(items)
+    buffer = {k: 0.0 for k in keys}
     spend = 0.0
 
-    def added_cost(it, extra):
+    def added_cost(i, it, extra):
         if use_expiry:
-            return (_step_cost(it, buffer[it.name] + extra)
-                    - _step_cost(it, buffer[it.name]))
+            return (_step_cost(it, buffer[keys[i]] + extra)
+                    - _step_cost(it, buffer[keys[i]]))
         return it.day_of_cover_cost * extra
 
     while True:
         best = None
         for i, it in enumerate(effective):
-            if buffer[it.name] + step_days > horizon_days:
+            if buffer[keys[i]] + step_days > horizon_days:
                 continue
-            cost = added_cost(it, step_days)
+            cost = added_cost(i, it, step_days)
             if spend + cost > budget or cost <= 0:
                 continue
-            gain = _step_gain(it, outages[i], buffer[it.name], step_days,
+            gain = _step_gain(it, outages[i], buffer[keys[i]], step_days,
                               n_scenarios)
             if gain > 0 and (best is None or gain / cost > best[0]):
-                best = (gain / cost, it, cost)
+                best = (gain / cost, i, cost)
         if best is None:
             break
-        _, it, cost = best
-        buffer[it.name] += step_days
+        _, i, cost = best
+        buffer[keys[i]] += step_days
         spend += cost
     if swap:
         # Move one step from the line that loses least to the line that
@@ -195,25 +197,25 @@ def plan_ihtiyat(items, budget, horizon_days=180, n_scenarios=400,
         for _ in range(200):
             donors = []
             for i, it in enumerate(effective):
-                if buffer[it.name] >= step_days:
+                if buffer[keys[i]] >= step_days:
                     loss = _step_gain(it, outages[i],
-                                      buffer[it.name] - step_days,
+                                      buffer[keys[i]] - step_days,
                                       step_days, n_scenarios)
-                    freed = (_step_cost(it, buffer[it.name])
-                             - _step_cost(it, buffer[it.name] - step_days)) \
+                    freed = (_step_cost(it, buffer[keys[i]])
+                             - _step_cost(it, buffer[keys[i]] - step_days)) \
                         if use_expiry else it.day_of_cover_cost * step_days
-                    donors.append((loss, it, freed))
+                    donors.append((loss, i, freed))
             receivers = []
             for i, it in enumerate(effective):
-                if buffer[it.name] + step_days <= horizon_days:
-                    gain = _step_gain(it, outages[i], buffer[it.name],
+                if buffer[keys[i]] + step_days <= horizon_days:
+                    gain = _step_gain(it, outages[i], buffer[keys[i]],
                                       step_days, n_scenarios)
-                    cost = added_cost(it, step_days)
-                    receivers.append((gain, it, cost))
+                    cost = added_cost(i, it, step_days)
+                    receivers.append((gain, i, cost))
             best_move = None
             for loss, donor, freed in donors:
                 for gain, receiver, cost in receivers:
-                    if donor.name == receiver.name:
+                    if donor == receiver:
                         continue
                     if spend - freed + cost > budget:
                         continue
@@ -224,8 +226,8 @@ def plan_ihtiyat(items, budget, horizon_days=180, n_scenarios=400,
             if best_move is None:
                 break
             _, donor, receiver, freed, cost = best_move
-            buffer[donor.name] -= step_days
-            buffer[receiver.name] += step_days
+            buffer[keys[donor]] -= step_days
+            buffer[keys[receiver]] += step_days
             spend += cost - freed
     result = evaluate(effective, buffer, scenarios, horizon_days)
     return BufferPlan(buffer_days=buffer, spend=spend, budget=budget,
@@ -240,7 +242,7 @@ def plan_uniform(items, budget, horizon_days=180, n_scenarios=400, seed=11):
     """Baseline: same extra days of cover on every line."""
     total_day_cost = sum(it.day_of_cover_cost for it in items)
     days = budget / total_day_cost if total_day_cost else 0.0
-    buffer = {it.name: days for it in items}
+    buffer = {k: days for k in line_keys(items)}
     scenarios = generate_scenarios(items, horizon_days, n_scenarios, seed)
     result = evaluate(items, buffer, scenarios, horizon_days)
     return BufferPlan(buffer_days=buffer, spend=budget, budget=budget,
@@ -254,7 +256,9 @@ def plan_uniform(items, budget, horizon_days=180, n_scenarios=400, seed=11):
 def plan_ranked(items, budget, key, method, horizon_days=180,
                 n_scenarios=400, seed=11, cap_days=90.0):
     """Baseline: fill lines in ranked order up to a cap (ABC/VED style)."""
-    buffer = {it.name: 0.0 for it in items}
+    keys = line_keys(items)
+    key_of = {id(it): k for it, k in zip(items, keys)}
+    buffer = {k: 0.0 for k in keys}
     spend = 0.0
     for it in sorted(items, key=key, reverse=True):
         room = max(0.0, cap_days - it.current_stock_days)
@@ -263,7 +267,7 @@ def plan_ranked(items, budget, key, method, horizon_days=180,
         take = min(room, affordable)
         if take <= 0:
             continue
-        buffer[it.name] = take
+        buffer[key_of[id(it)]] = take
         spend += take * it.day_of_cover_cost
         if spend >= budget:
             break

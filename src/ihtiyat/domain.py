@@ -60,8 +60,13 @@ class FormularyItem:
     fragility: float = 0.05         # P(supply interruption in horizon)
     supplier: str = ""              # shared supplier => correlated outages
     criticality: float = 1.0        # clinical weight set by the facility
+    line_id: str = ""               # stable stock-line id (SKU); optional
 
     def validate(self) -> None:
+        if not self.name or not self.name.strip():
+            raise ValueError("formulary line name must be non-empty")
+        if self.line_id and not self.line_id.strip():
+            raise ValueError(f"{self.name}: line_id must be non-empty")
         if self.demand_per_day <= 0:
             raise ValueError(f"{self.name}: demand_per_day must be > 0")
         if self.unit_cost < 0:
@@ -101,3 +106,34 @@ class BufferPlan:
             "worst_decile_interrupted_patient_days":
                 round(self.worst_decile_interrupted, 1),
         }
+
+
+def line_keys(items):
+    """Stable unique key per formulary line.
+
+    The same medicine legitimately appears several times in one formulary
+    (strengths, forms, suppliers) under one generic name, so name alone
+    cannot identify a stock line: keying buffers by name collapsed those
+    lines into one entry, charging one line's step cost while applying
+    the buffer days to every line sharing the name (0.3.0;
+    docs/line-identity.json).  An explicit ``line_id`` is honoured and
+    must be unique; otherwise the name is used, with ``[2]``, ``[3]``...
+    suffixes for repeats.  Unique-name formularies keep name keys
+    exactly, so existing plans and reports are unchanged.
+    """
+    seen_explicit = set()
+    for it in items:
+        if it.line_id:
+            if it.line_id in seen_explicit:
+                raise ValueError(f"duplicate line_id {it.line_id!r}")
+            seen_explicit.add(it.line_id)
+    keys, used = [], set()
+    for it in items:
+        base = it.line_id or it.name
+        key, n = base, 2
+        while key in used:
+            key = f"{base} [{n}]"
+            n += 1
+        used.add(key)
+        keys.append(key)
+    return keys

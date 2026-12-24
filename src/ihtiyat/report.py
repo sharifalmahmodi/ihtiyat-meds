@@ -1,9 +1,11 @@
 """Arabic one-page buffer plan sheet for the pharmacy/warehouse wall."""
 from __future__ import annotations
 
+from .domain import line_keys
+
 
 def arabic_plan_sheet(plan, items, facility="منشأة صحية", budget=None):
-    by_name = {it.name: it for it in items}
+    by_key = dict(zip(line_keys(items), items))
     lines = [
         f"# خطة احتياطي الأدوية — {facility}",
         "",
@@ -20,7 +22,7 @@ def arabic_plan_sheet(plan, items, facility="منشأة صحية", budget=None):
     for name, days in ranked:
         if days <= 0:
             continue
-        it = by_name[name]
+        it = by_key[name]
         lines.append(
             f"| {name} | {it.current_stock_days:.0f} | {days:.0f} | "
             f"{it.supplier or '—'} | {it.fragility:.0%} |")

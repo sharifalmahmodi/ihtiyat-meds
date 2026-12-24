@@ -9,7 +9,7 @@ import json
 import statistics
 from collections import Counter, defaultdict
 
-from .domain import FormularyItem, Substance
+from .domain import FormularyItem, Substance, line_keys
 
 
 def load_ndc_substances(ndc_path):
@@ -82,7 +82,9 @@ def attach_shortage_labels(substances, current, unavailable):
 
 def load_formulary_csv(path):
     """Facility formulary: name,demand_per_day,unit_cost,shelf_life_days,
-    current_stock_days,fragility,supplier,criticality (last four optional).
+    current_stock_days,fragility,supplier,criticality,line_id (optional
+    columns may be omitted).  Repeated names are distinct stock lines
+    (strengths/forms); line_id, when given, must be unique.
     """
     items = []
     with open(path, newline="", encoding="utf-8") as fh:
@@ -95,11 +97,13 @@ def load_formulary_csv(path):
                 current_stock_days=float(row.get("current_stock_days") or 0),
                 fragility=float(row.get("fragility") or 0.05),
                 supplier=(row.get("supplier") or "").strip(),
-                criticality=float(row.get("criticality") or 1.0))
+                criticality=float(row.get("criticality") or 1.0),
+                line_id=(row.get("line_id") or "").strip())
             item.validate()
             items.append(item)
     if not items:
         raise ValueError("formulary CSV has no rows")
+    line_keys(items)  # refuse duplicate explicit line_id early
     return items
 
 
