@@ -217,3 +217,51 @@ def test_scenario_same_supplier_hits_stay_correlated():
     scenarios = generate_scenarios(its, n_scenarios=60000, seed=7)
     joint = sum(1 for s in scenarios if 0 in s and 1 in s) / len(scenarios)
     assert joint > 0.3 * 0.3 * 1.5  # well above independent product
+
+
+def test_duplicate_names_are_distinct_lines():
+    # Regression (0.3.0): same generic in several strengths/forms
+    # collapsed into one buffer entry; spend was charged once while
+    # evaluate() applied the days to every same-name line.
+    from ihtiyat.domain import line_keys
+    from ihtiyat.ihtiyat import _step_cost
+    its = [
+        FormularyItem("Insulin", 55, 2.90, 365, 21, 0.30, "E", 3),
+        FormularyItem("Insulin", 20, 5.10, 365, 7, 0.42, "E2", 3),
+        FormularyItem("Insulin", 10, 1.20, 180, 30, 0.18, "F", 2),
+        FormularyItem("Metformin", 120, 0.08, 720, 30, 0.08, "F", 1.5),
+    ]
+    assert line_keys(its) == ["Insulin", "Insulin [2]", "Insulin [3]",
+                              "Metformin"]
+    plan = plan_ihtiyat(its, budget=20000, n_scenarios=400)
+    assert set(plan.buffer_days) == set(line_keys(its))
+    true_cost = sum(_step_cost(it, plan.buffer_days[k])
+                    for it, k in zip(its, line_keys(its)))
+    assert abs(true_cost - plan.spend) < 1.0
+    sheet = arabic_plan_sheet(plan, its)
+    assert "Insulin [2]" in sheet
+
+
+def test_explicit_line_id_honoured_and_duplicates_refused():
+    from ihtiyat.domain import line_keys
+    its = [FormularyItem("Insulin", 10, 1, 365, line_id="INS-PEN"),
+           FormularyItem("Insulin", 10, 1, 365, line_id="INS-VIAL")]
+    assert line_keys(its) == ["INS-PEN", "INS-VIAL"]
+    dup = [FormularyItem("A", 10, 1, 365, line_id="X"),
+           FormularyItem("B", 10, 1, 365, line_id="X")]
+    try:
+        plan_ihtiyat(dup, budget=100, n_scenarios=10)
+        raise AssertionError("should have raised")
+    except ValueError:
+        pass
+
+
+def test_empty_name_refused_and_unique_names_unchanged():
+    try:
+        plan_ihtiyat([FormularyItem("  ", 10, 1, 365)],
+                     budget=100, n_scenarios=10)
+        raise AssertionError("should have raised")
+    except ValueError:
+        pass
+    plan = plan_ihtiyat(items(6), budget=2000, n_scenarios=100)
+    assert set(plan.buffer_days) == {f"Med {i}" for i in range(6)}
