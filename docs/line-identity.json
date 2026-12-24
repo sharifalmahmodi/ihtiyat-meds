@@ -1,0 +1,40 @@
+{
+  "legacy_0_2_0_measured_before_fix": {
+    "reported_spend": 19999.8,
+    "true_cost_all_lines": 36086.8,
+    "ratio": 1.804,
+    "buffer_days_collapsed": {
+      "Insulin Glargine": 92.0,
+      "Metformin": 112.0,
+      "Heparin": 76.0
+    }
+  },
+  "current": {
+    "line_keys": [
+      "Insulin Glargine",
+      "Insulin Glargine [2]",
+      "Insulin Glargine [3]",
+      "Metformin",
+      "Heparin",
+      "Heparin [2]"
+    ],
+    "buffer_days": {
+      "Insulin Glargine": 52.0,
+      "Insulin Glargine [2]": 52.0,
+      "Insulin Glargine [3]": 38.0,
+      "Metformin": 94.0,
+      "Heparin": 48.0,
+      "Heparin [2]": 26.0
+    },
+    "reported_spend": 19989.2,
+    "true_cost_all_lines": 19989.2,
+    "spend_matches_per_line_cost": true,
+    "expected_interrupted_patient_days": 1040.5
+  },
+  "openfda_ndc_grounding": {
+    "substances": 3346,
+    "multi_dosage_form": 1233,
+    "multi_dosage_form_share": 0.368,
+    "max_forms_one_substance": 30
+  }
+}

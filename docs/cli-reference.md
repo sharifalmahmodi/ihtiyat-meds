@@ -11,3 +11,8 @@ API: `GET /` Arabic console, `GET /health`, `GET /metrics`,
 `GET /api/snapshots`, `GET /api/substances`, `GET /api/jobs`,
 `POST /api/plan {items, budget, horizon_days, compare}`.
 Optional Bearer auth via IHTIYAT_TOKEN. SDK: ihtiyat.client.IhtiyatClient.
+
+Formulary CSV lines sharing one generic name are distinct stock lines
+(strengths/forms/suppliers). An optional `line_id` column gives each
+line a stable unique id; without it, repeats are keyed `Name`,
+`Name [2]`, ... in plans and the Arabic sheet (0.3.0).
