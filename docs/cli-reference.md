@@ -16,3 +16,9 @@ Formulary CSV lines sharing one generic name are distinct stock lines
 (strengths/forms/suppliers). An optional `line_id` column gives each
 line a stable unique id; without it, repeats are keyed `Name`,
 `Name [2]`, ... in plans and the Arabic sheet (0.3.0).
+
+A formulary line with `unit_cost = 0` (donated stock) is valid and
+receives buffer at zero spend (0.4.0). Invalid formulary fields or
+plan parameters are refused with a field-naming message on stderr
+and exit code 3 from `ihtiyat plan` (0.4.0); the API surfaces the
+same refusal as HTTP 422 and the job row records it as failed.

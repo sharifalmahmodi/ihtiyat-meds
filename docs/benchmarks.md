@@ -37,3 +37,24 @@ plan ~1.1s, API plan ~12/s local).
   28,120 / 21,388 / 11,710).
 - What this does not show: real facility outcomes. No pilot has run;
   the simulation is the evidence until one does, and the README says so.
+
+## Free-cost lines and validation (0.4.0)
+
+- Reproduce: `python scripts/free_cost_benchmark.py`
+  (`docs/free-cost.json`). Legacy arm is a faithful in-script
+  reproduction of the 0.3.0 greedy loop (skip `cost <= 0`) and
+  `validate()` checks, labelled as such; scenario/step helpers are
+  shared and unchanged.
+- Variant: example formulary with every 3rd line in CSV order
+  (6 of 16) set `unit_cost = 0`, budget 20,000, 400 planning
+  scenarios (seed 11), judged also on 2,000 fresh (seed 99).
+  Free-line buffer 180 -> 778 days; interrupted patient-days
+  1,933.8 -> 996.6 planning, 2,236.0 -> 960.6 fresh; spend
+  19,999.4 -> 19,996.8 (within budget, accounting exact).
+- Invalid-input grid (52 one-field mutations): legacy silently
+  accepted 23, crashed with inconsistent exception types on 12;
+  fixed refuses 52/52 with field-naming ValueErrors. Plan-parameter
+  grid: 20/20 refused by name (legacy had no such validation).
+- Clean control: unmodified example formulary plans byte-identically
+  (buffer + spend) under legacy reproduction and fixed code.
+  Headline AUC/backtest numbers unchanged.

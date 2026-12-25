@@ -1,0 +1,546 @@
+{
+  "design": {
+    "formulary": "examples/formulary_example.csv, every 3rd line in CSV order (indices 0,3,6,9,12,15; 6 of 16) set unit_cost=0 (donated stock)",
+    "free_lines": [
+      "Heparin Sodium Injection",
+      "Dexmedetomidine Hydrochloride",
+      "Ketorolac Tromethamine Injection",
+      "Metformin Hydrochloride Tablet",
+      "Levothyroxine Sodium Tablet",
+      "Amoxicillin Capsule"
+    ],
+    "budget": 20000,
+    "horizon_days": 180,
+    "planning_scenarios": 400,
+    "planning_seed": 11,
+    "fresh_scenarios": 2000,
+    "fresh_seed": 99,
+    "legacy_arm": "faithful in-script reproduction of the 0.3.0 greedy (skip cost<=0) + swap and of 0.3.0 validate(); not a 0.3.0 install"
+  },
+  "legacy_reproduction": {
+    "spend": 19999.4,
+    "unspent_budget": 0.6,
+    "free_line_buffer_days_total": 180.0,
+    "interrupted_planning_scenarios": 1933.8,
+    "interrupted_fresh_scenarios": 2236.0,
+    "buffer_days": {
+      "Heparin Sodium Injection": 68.0,
+      "Carboplatin Injection": 0.0,
+      "Lidocaine Hydrochloride Injection": 52.0,
+      "Dexmedetomidine Hydrochloride": 22.0,
+      "Clindamycin Phosphate Injection": 38.0,
+      "Valproate Sodium Injection": 22.0,
+      "Ketorolac Tromethamine Injection": 0.0,
+      "Desmopressin Acetate": 0.0,
+      "Insulin Glargine": 74.0,
+      "Metformin Hydrochloride Tablet": 34.0,
+      "Amlodipine Besylate Tablet": 10.0,
+      "Losartan Potassium Tablet": 52.0,
+      "Levothyroxine Sodium Tablet": 24.0,
+      "Salbutamol Inhaler": 48.0,
+      "Paracetamol Tablet": 24.0,
+      "Amoxicillin Capsule": 32.0
+    }
+  },
+  "fixed_0_4_0": {
+    "spend": 19996.8,
+    "unspent_budget": 3.2,
+    "spend_accounting_gap": 0.0,
+    "free_line_buffer_days_total": 778.0,
+    "interrupted_planning_scenarios": 996.6,
+    "interrupted_fresh_scenarios": 960.6,
+    "buffer_days": {
+      "Heparin Sodium Injection": 166.0,
+      "Carboplatin Injection": 0.0,
+      "Lidocaine Hydrochloride Injection": 60.0,
+      "Dexmedetomidine Hydrochloride": 140.0,
+      "Clindamycin Phosphate Injection": 36.0,
+      "Valproate Sodium Injection": 44.0,
+      "Ketorolac Tromethamine Injection": 150.0,
+      "Desmopressin Acetate": 0.0,
+      "Insulin Glargine": 60.0,
+      "Metformin Hydrochloride Tablet": 86.0,
+      "Amlodipine Besylate Tablet": 66.0,
+      "Losartan Potassium Tablet": 98.0,
+      "Levothyroxine Sodium Tablet": 108.0,
+      "Salbutamol Inhaler": 52.0,
+      "Paracetamol Tablet": 84.0,
+      "Amoxicillin Capsule": 128.0
+    },
+    "free_line_detail": {
+      "Heparin Sodium Injection": {
+        "legacy_buffer_days": 68.0,
+        "fixed_buffer_days": 166.0,
+        "fixed_next_step_gain": 0.0
+      },
+      "Dexmedetomidine Hydrochloride": {
+        "legacy_buffer_days": 22.0,
+        "fixed_buffer_days": 140.0,
+        "fixed_next_step_gain": 0.0
+      },
+      "Ketorolac Tromethamine Injection": {
+        "legacy_buffer_days": 0.0,
+        "fixed_buffer_days": 150.0,
+        "fixed_next_step_gain": 0.0
+      },
+      "Metformin Hydrochloride Tablet": {
+        "legacy_buffer_days": 34.0,
+        "fixed_buffer_days": 86.0,
+        "fixed_next_step_gain": 0.0
+      },
+      "Levothyroxine Sodium Tablet": {
+        "legacy_buffer_days": 24.0,
+        "fixed_buffer_days": 108.0,
+        "fixed_next_step_gain": 0.0
+      },
+      "Amoxicillin Capsule": {
+        "legacy_buffer_days": 32.0,
+        "fixed_buffer_days": 128.0,
+        "fixed_next_step_gain": 0.0
+      }
+    }
+  },
+  "clean_control_no_free_lines": {
+    "buffer_identical": true,
+    "spend_identical": true,
+    "spend": 19998.7
+  },
+  "invalid_input_grid": {
+    "cases": 52,
+    "legacy_silent_accept": 23,
+    "legacy_value_error": 17,
+    "legacy_other_exception": 12,
+    "fixed_named_value_error": 52,
+    "fixed_silent_accept": 0,
+    "rows": [
+      {
+        "field": "name",
+        "value": "''",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "name",
+        "value": "'   '",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "name",
+        "value": "123",
+        "legacy": "other_exception:AttributeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "name",
+        "value": "None",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "line_id",
+        "value": "123",
+        "legacy": "other_exception:AttributeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "line_id",
+        "value": "None",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "line_id",
+        "value": "'   '",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "supplier",
+        "value": "123",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "supplier",
+        "value": "None",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "demand_per_day",
+        "value": "0",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "demand_per_day",
+        "value": "-1",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "demand_per_day",
+        "value": "nan",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "demand_per_day",
+        "value": "inf",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "demand_per_day",
+        "value": "-inf",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "demand_per_day",
+        "value": "True",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "demand_per_day",
+        "value": "'10'",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "demand_per_day",
+        "value": "None",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "unit_cost",
+        "value": "-1",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "unit_cost",
+        "value": "nan",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "unit_cost",
+        "value": "inf",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "unit_cost",
+        "value": "-inf",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "unit_cost",
+        "value": "True",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "unit_cost",
+        "value": "'1'",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "unit_cost",
+        "value": "None",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "shelf_life_days",
+        "value": "0",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "shelf_life_days",
+        "value": "-5",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "shelf_life_days",
+        "value": "nan",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "shelf_life_days",
+        "value": "inf",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "shelf_life_days",
+        "value": "True",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "shelf_life_days",
+        "value": "'365'",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "shelf_life_days",
+        "value": "None",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "current_stock_days",
+        "value": "-1",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "current_stock_days",
+        "value": "nan",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "current_stock_days",
+        "value": "inf",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "current_stock_days",
+        "value": "-inf",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "current_stock_days",
+        "value": "True",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "current_stock_days",
+        "value": "'14'",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "current_stock_days",
+        "value": "None",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "fragility",
+        "value": "-0.1",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "fragility",
+        "value": "1.1",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "fragility",
+        "value": "nan",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "fragility",
+        "value": "inf",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "fragility",
+        "value": "True",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "fragility",
+        "value": "'0.2'",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "fragility",
+        "value": "None",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "criticality",
+        "value": "0",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "criticality",
+        "value": "-1",
+        "legacy": "value_error",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "criticality",
+        "value": "nan",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "criticality",
+        "value": "inf",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "criticality",
+        "value": "True",
+        "legacy": "silent_accept",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "criticality",
+        "value": "'1'",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "criticality",
+        "value": "None",
+        "legacy": "other_exception:TypeError",
+        "fixed": "named_value_error"
+      }
+    ]
+  },
+  "plan_parameter_grid_fixed_only": {
+    "cases": 20,
+    "fixed_named_value_error": 20,
+    "rows": [
+      {
+        "field": "budget",
+        "value": "-1",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "budget",
+        "value": "nan",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "budget",
+        "value": "inf",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "budget",
+        "value": "True",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "budget",
+        "value": "'20000'",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "horizon_days",
+        "value": "0",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "horizon_days",
+        "value": "-1",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "horizon_days",
+        "value": "nan",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "n_scenarios",
+        "value": "0",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "n_scenarios",
+        "value": "-1",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "n_scenarios",
+        "value": "2.5",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "n_scenarios",
+        "value": "True",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "n_scenarios",
+        "value": "'400'",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "correlation",
+        "value": "-0.1",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "correlation",
+        "value": "1.1",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "correlation",
+        "value": "nan",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "step_days",
+        "value": "0",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "step_days",
+        "value": "-2",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "step_days",
+        "value": "nan",
+        "fixed": "named_value_error"
+      },
+      {
+        "field": "step_days",
+        "value": "inf",
+        "fixed": "named_value_error"
+      }
+    ],
+    "note": "legacy had no plan-parameter validation (by inspection); legacy values not executed, some would not terminate (step_days=0)"
+  },
+  "bars": {
+    "B1_fixed_free_buffer_gt_legacy": true,
+    "B2_fixed_interrupted_lt_legacy_planning_and_fresh": true,
+    "B3_fixed_spend_within_budget_and_exact": true,
+    "B4_no_free_line_at_zero_with_positive_gain": true,
+    "B5_grid_legacy_silent_gt0_and_fixed_refuses_all_named": true,
+    "B6_clean_control_identical": true,
+    "B7_headline_metrics_unchanged": "stated: fix touches only zero-cost steps and validation; AUC/backtest numbers not re-run or altered"
+  }
+}
