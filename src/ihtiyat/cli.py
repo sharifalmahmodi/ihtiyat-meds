@@ -78,15 +78,21 @@ def main(argv=None):
                     "shortage forecast.",
         })
     elif args.command == "plan":
-        items = load_formulary_csv(args.formulary)
-        plan = plan_ihtiyat(items, args.budget, args.horizon_days,
-                            args.scenarios)
+        try:
+            items = load_formulary_csv(args.formulary)
+            plan = plan_ihtiyat(items, args.budget, args.horizon_days,
+                                args.scenarios)
+            result = plan.to_dict()
+            if args.compare:
+                result["comparison_fresh_scenarios"] = compare_plans(
+                    items, args.budget, args.horizon_days, args.scenarios)
+        except ValueError as exc:
+            # Named refusal (invalid formulary line or plan parameter),
+            # not a traceback: exit 3 with the field-naming message.
+            print(f"error: {exc}", file=sys.stderr)
+            return 3
         if args.arabic_sheet:
             print(arabic_plan_sheet(plan, items, args.facility))
-        result = plan.to_dict()
-        if args.compare:
-            result["comparison_fresh_scenarios"] = compare_plans(
-                items, args.budget, args.horizon_days, args.scenarios)
         _print(result)
     elif args.command == "landscape":
         records, _, _ = load_shortages(args.shortages)

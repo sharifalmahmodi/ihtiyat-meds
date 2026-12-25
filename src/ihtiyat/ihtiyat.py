@@ -150,7 +150,35 @@ def plan_ihtiyat(items, budget, horizon_days=180, n_scenarios=400,
     Marginal gains are exact per line under the scenario set (see
     _outages_by_item), so each greedy step costs O(N*S) worst case and
     far less in practice: only lines hit in some scenario can gain.
+
+    Zero-cost lines (donated / free stock, ``unit_cost == 0``) are
+    allocated by gain at an infinite gain-per-cost ratio, capped by the
+    same horizon rule and gain > 0 stopping rule as paid steps; before
+    0.4.0 the greedy loop skipped ``cost <= 0`` steps entirely, so free
+    lines got buffer only by robbing a paid donor in the swap phase
+    (docs/free-cost.json).
     """
+    from numbers import Real
+
+    def _finite_param(field_name, value):
+        if isinstance(value, bool) or not isinstance(value, Real) \
+                or not math.isfinite(value):
+            raise ValueError(f"{field_name} must be a finite number, "
+                             f"got {value!r}")
+        return value
+
+    if _finite_param("budget", budget) < 0:
+        raise ValueError("budget must be >= 0")
+    if _finite_param("horizon_days", horizon_days) <= 0:
+        raise ValueError("horizon_days must be > 0")
+    if isinstance(n_scenarios, bool) \
+            or not isinstance(n_scenarios, int) or n_scenarios < 1:
+        raise ValueError("n_scenarios must be an integer >= 1, "
+                         f"got {n_scenarios!r}")
+    if not 0.0 <= _finite_param("correlation", correlation) <= 1.0:
+        raise ValueError("correlation must be in [0, 1]")
+    if _finite_param("step_days", step_days) <= 0:
+        raise ValueError("step_days must be > 0")
     for it in items:
         it.validate()
     effective = []
@@ -180,15 +208,24 @@ def plan_ihtiyat(items, budget, horizon_days=180, n_scenarios=400,
             if buffer[keys[i]] + step_days > horizon_days:
                 continue
             cost = added_cost(i, it, step_days)
-            if spend + cost > budget or cost <= 0:
+            if spend + cost > budget:
                 continue
             gain = _step_gain(it, outages[i], buffer[keys[i]], step_days,
                               n_scenarios)
-            if gain > 0 and (best is None or gain / cost > best[0]):
-                best = (gain / cost, i, cost)
+            if gain <= 0:
+                continue
+            # A zero-cost step (free/donated line) has infinite
+            # gain-per-cost and is taken by gain among free steps;
+            # paid-step ordering and tie-breaking are unchanged, so
+            # formularies without free lines plan identically to 0.3.0.
+            ratio = gain / cost if cost > 0 else math.inf
+            if best is None or ratio > best[0] or (
+                    ratio == math.inf and best[0] == math.inf
+                    and gain > best[3]):
+                best = (ratio, i, cost, gain)
         if best is None:
             break
-        _, i, cost = best
+        _, i, cost, _gain = best
         buffer[keys[i]] += step_days
         spend += cost
     if swap:

@@ -8,7 +8,9 @@ stores patient data; a formulary is aggregate demand only.
 """
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field
+from numbers import Real
 
 
 @dataclass
@@ -63,19 +65,42 @@ class FormularyItem:
     line_id: str = ""               # stable stock-line id (SKU); optional
 
     def validate(self) -> None:
-        if not self.name or not self.name.strip():
-            raise ValueError("formulary line name must be non-empty")
+        # Every field is type- and range-checked with a named ValueError:
+        # NaN slips past bare comparisons (NaN <= 0 is False), bool is an
+        # int subclass, and strings crashed with TypeError/AttributeError
+        # (0.4.0; docs/free-cost.json).  unit_cost == 0 is legitimate --
+        # donated / free stock lines -- and the optimiser allocates them
+        # buffer at zero spend.
+        if not isinstance(self.name, str) or not self.name.strip():
+            raise ValueError("formulary line name must be a non-empty "
+                             "string")
+        if not isinstance(self.line_id, str):
+            raise ValueError(f"{self.name}: line_id must be a string")
         if self.line_id and not self.line_id.strip():
             raise ValueError(f"{self.name}: line_id must be non-empty")
-        if self.demand_per_day <= 0:
+        if not isinstance(self.supplier, str):
+            raise ValueError(f"{self.name}: supplier must be a string")
+
+        def finite(field_name, value):
+            if isinstance(value, bool) or not isinstance(value, Real) \
+                    or not math.isfinite(value):
+                raise ValueError(
+                    f"{self.name}: {field_name} must be a finite number, "
+                    f"got {value!r}")
+            return value
+
+        if finite("demand_per_day", self.demand_per_day) <= 0:
             raise ValueError(f"{self.name}: demand_per_day must be > 0")
-        if self.unit_cost < 0:
+        if finite("unit_cost", self.unit_cost) < 0:
             raise ValueError(f"{self.name}: unit_cost must be >= 0")
-        if self.shelf_life_days <= 0:
+        if finite("shelf_life_days", self.shelf_life_days) <= 0:
             raise ValueError(f"{self.name}: shelf_life_days must be > 0")
-        if not 0.0 <= self.fragility <= 1.0:
+        if finite("current_stock_days", self.current_stock_days) < 0:
+            raise ValueError(
+                f"{self.name}: current_stock_days must be >= 0")
+        if not 0.0 <= finite("fragility", self.fragility) <= 1.0:
             raise ValueError(f"{self.name}: fragility must be in [0, 1]")
-        if self.criticality <= 0:
+        if finite("criticality", self.criticality) <= 0:
             raise ValueError(f"{self.name}: criticality must be > 0")
 
     @property
