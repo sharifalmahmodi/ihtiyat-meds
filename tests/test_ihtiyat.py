@@ -265,3 +265,80 @@ def test_empty_name_refused_and_unique_names_unchanged():
         pass
     plan = plan_ihtiyat(items(6), budget=2000, n_scenarios=100)
     assert set(plan.buffer_days) == {f"Med {i}" for i in range(6)}
+
+
+def test_free_line_gets_buffer_at_zero_spend():
+    # Regression (0.4.0): unit_cost=0 (donated stock) is valid, but the
+    # greedy loop skipped cost<=0 steps, so free lines got buffer only
+    # by robbing a paid donor in the swap phase.
+    free = FormularyItem("Donated", 20, 0.0, 365, 7, 0.4, "A", 2)
+    paid = FormularyItem("Paid", 20, 2.0, 365, 7, 0.4, "B", 2)
+    plan = plan_ihtiyat([free, paid], budget=0, n_scenarios=200)
+    assert plan.spend == 0
+    assert plan.buffer_days["Donated"] > 0
+    assert plan.buffer_days["Paid"] == 0
+    fresh = generate_scenarios([free, paid], 180, 1000, seed=42)
+    assert evaluate([free, paid], plan.buffer_days, fresh)["interrupted"] \
+        < evaluate([free, paid], {}, fresh)["interrupted"]
+    # With a budget, free buffer costs nothing and spend stays exact.
+    plan = plan_ihtiyat([free, paid], budget=1000, n_scenarios=200)
+    assert plan.spend <= 1000 + 1e-6
+    assert plan.buffer_days["Donated"] > 0
+
+
+def test_invalid_inputs_refused_by_name():
+    # Regression (0.4.0): current_stock_days was unchecked and NaN /
+    # inf / bool / string values passed silently or crashed with
+    # TypeError/AttributeError instead of a named ValueError.
+    nan, inf = float("nan"), float("inf")
+    base = dict(name="Base", demand_per_day=10, unit_cost=1,
+                shelf_life_days=365, current_stock_days=14,
+                fragility=0.2, supplier="S", criticality=1.0)
+    bad = [("name", 123), ("name", None), ("line_id", 123),
+           ("supplier", None), ("demand_per_day", nan),
+           ("demand_per_day", inf), ("demand_per_day", True),
+           ("demand_per_day", "10"), ("unit_cost", nan),
+           ("unit_cost", -1), ("shelf_life_days", inf),
+           ("current_stock_days", -1), ("current_stock_days", nan),
+           ("current_stock_days", "14"), ("fragility", nan),
+           ("fragility", True), ("criticality", nan),
+           ("criticality", 0)]
+    for field, value in bad:
+        try:
+            FormularyItem(**{**base, field: value}).validate()
+            raise AssertionError(f"{field}={value!r} should have raised")
+        except ValueError as exc:
+            assert field in str(exc), (field, value, exc)
+    FormularyItem(**base).validate()  # clean control passes
+    FormularyItem(**{**base, "unit_cost": 0}).validate()  # free is valid
+
+
+def test_plan_parameters_refused_by_name():
+    nan, inf = float("nan"), float("inf")
+    bad = [("budget", -1), ("budget", nan), ("budget", inf),
+           ("budget", True), ("horizon_days", 0),
+           ("horizon_days", nan), ("n_scenarios", 0),
+           ("n_scenarios", 2.5), ("n_scenarios", True),
+           ("correlation", 1.1), ("correlation", nan),
+           ("step_days", 0), ("step_days", -2), ("step_days", inf)]
+    for field, value in bad:
+        kwargs = {"budget": 1000, "n_scenarios": 10, field: value}
+        try:
+            plan_ihtiyat(items(4), **kwargs)
+            raise AssertionError(f"{field}={value!r} should have raised")
+        except ValueError as exc:
+            assert field in str(exc), (field, value, exc)
+
+
+def test_clean_example_plan_unchanged():
+    # Regression (0.4.0): no free lines -> plan identical to 0.3.0
+    # (golden values from the pre-fix code / docs/free-cost.json
+    # clean control: legacy reproduction == fixed, byte-identical).
+    path = Path(__file__).resolve().parents[1] / "examples" / \
+        "formulary_example.csv"
+    plan = plan_ihtiyat(load_formulary_csv(path), budget=20000)
+    assert abs(plan.spend - 19998.7) < 0.01
+    assert plan.buffer_days["Heparin Sodium Injection"] == 46.0
+    assert plan.buffer_days["Insulin Glargine"] == 48.0
+    assert plan.buffer_days["Losartan Potassium Tablet"] == 96.0
+    assert abs(plan.expected_interrupted_patient_days - 2111.1) < 0.1
