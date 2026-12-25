@@ -36,6 +36,7 @@ sheet. It never prescribes or substitutes medicine.
 | No buffer at all | 36,300 interrupted patient-days |
 | Ablation: remove fragility signal | +1,232 interrupted patient-days (signal carries the win) |
 | Ablation: remove correlation / expiry / swap | +19 / 0 / +1 — printed, near-neutral here |
+| Free-cost lines (0.4.0) | donated lines (`unit_cost = 0`) now receive buffer at zero spend; on the example formulary with 6 of 16 lines free, interrupted patient-days 996.6 vs legacy-reproduction 1,933.8 planning / 960.6 vs 2,236.0 fresh, spend unchanged within budget; invalid inputs refused by field name (legacy silently accepted 23/52 grid cases) — `docs/free-cost.json` |
 | Line identity (0.3.0) | duplicate-name lines (strengths/forms) are distinct stock lines; 0.2.0 collapsed them, understating spend 1.80x on the audit formulary — `docs/line-identity.json` |
 | Scenario calibration (0.2.0) | marginal interruption probability = fragility p exactly (nested supplier severity); 0.1.0 mean deviation 0.0132, max 0.0403 on the example formulary — `docs/scenario-calibration.json` |
 
@@ -51,6 +52,20 @@ shortage forecast.
 *PIL rendering of the real `scripts/calibration_benchmark.py` output.*
 ![Line-identity audit output](docs/screenshots/05-line-identity.png)
 *PIL rendering of the real `scripts/identity_benchmark.py` output.*
+![Free-cost audit output](docs/screenshots/06-free-cost.png)
+*PIL rendering of the real `scripts/free_cost_benchmark.py` output.*
+
+Donated stock is a first-class line: a formulary line with
+`unit_cost = 0` receives buffer days at zero spend, allocated by gain
+ahead of paid steps (0.4.0 — before that, the greedy loop skipped
+zero-cost steps and free lines were buffered only by robbing a paid
+donor in the swap phase). Every formulary field and plan parameter is
+validated with a field-naming refusal: NaN, infinity, booleans,
+strings in numeric fields, negative current stock and out-of-range
+fragility/correlation are rejected, never silently planned around.
+Headline fragility AUCs and the 14,895 vs 21,388 backtest are
+unchanged by 0.4.0, and a formulary with no free lines plans
+byte-identically to 0.3.0 (clean control in `docs/free-cost.json`).
 
 ## Why this exists
 
@@ -127,5 +142,5 @@ No customers, users or revenue are claimed.
 
 Development was AI-assisted; design, algorithm and claims are the
 maintainer's, and every number above reproduces from
-`scripts/evaluate.py` or a test. 18 tests, CI on Python 3.10-3.12.
+`scripts/evaluate.py` or a test. 25 tests, CI on Python 3.10-3.12.
 MIT licence. Cite via CITATION.cff.
